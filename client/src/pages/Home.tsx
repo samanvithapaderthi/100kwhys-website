@@ -35,11 +35,41 @@ const samplePages = [
 const kidsArtwork = "/assets/learning-question-art.png";
 const starbookMark = "/assets/whys-starbook-mark.png";
 
+const newEditions = [
+  {
+    id: "book-space",
+    label: "Ages 6–13 · Space Edition",
+    title: "100,000 Whys: Space Edition",
+    description: "Big space questions answered with vivid illustrations of planets, stars, black holes, astronauts, rockets, and the mysteries of the universe.",
+    cover: "/assets/whys-space-cover.png",
+    amazonUrl: "https://www.amazon.com/s?i=stripbooks&k=100%2C000+Whys%3A+Space+Edition+Elliott+Wonder",
+    buttonLabel: "Find on Amazon",
+  },
+  {
+    id: "book-teens",
+    label: "Ages 13–17 · Teens Edition",
+    title: "100,000 Whys for Teens",
+    description: "Visual answers to real questions about your brain, body, friendships, technology, money, science, space, and how the world works.",
+    cover: "/assets/whys-teens-cover.png",
+    amazonUrl: "https://www.amazon.com/dp/B0HJRBNGD2",
+    buttonLabel: "Buy on Amazon",
+  },
+  {
+    id: "book-curious-adults",
+    label: "Adults & Families",
+    title: "100,000 Whys for Curious Adults",
+    description: "A full-color visual encyclopedia of big questions and clear answers across psychology, science, technology, history, and everyday life.",
+    cover: "/assets/whys-curious-adults-cover.png",
+    amazonUrl: "https://www.amazon.com/s?i=stripbooks&k=100%2C000+Whys+for+Curious+Adults+Elliott+Wonder",
+    buttonLabel: "Find on Amazon",
+  },
+];
+
 const faqs = [
   {
     question: "What age group are the books for?",
     answer:
-      "The original 100,000 Whys books are best for curious readers ages 6–13. First Wonders was created especially for younger children ages 2–6.",
+      "The series has editions for every stage of curiosity. First Wonders is for toddlers ages 2–6. Kids Volumes 1 and 2 and the Space Edition are for ages 6–13. The Teens Edition is for ages 13–17, and Curious Adults is for teens, adults, and families.",
   },
   {
     question: "Does the book literally contain 100,000 questions?",
@@ -59,17 +89,12 @@ const faqs = [
   {
     question: "What is the Visual Whys Encyclopedia?",
     answer:
-      "It is the growing collection that brings all of the 100,000 Whys books together. Each volume uses real questions, clear answers, and memorable visuals to help children explore the world.",
+      "Visual Whys Encyclopedia is our illustrated reference series published under the Elliott Wonder brand. Each volume explores a fresh collection of real-world questions through clear explanations, diagrams, and full-color visuals.",
   },
   {
     question: "How many books are in the series?",
     answer:
-      "There are currently three books: 100,000 Whys Volume 1, Volume 2, and 100,000 Whys for Toddlers: First Wonders. More discoveries are planned for the future.",
-  },
-  {
-    question: "What ages are the three books for?",
-    answer:
-      "Volumes 1 and 2 are designed for ages 6–13. First Wonders is for ages 2–6, with shorter explanations and illustrations made for little learners.",
+      "There are six books in the Visual Whys Encyclopedia series, including Kids Volumes 1 and 2, Toddlers: First Wonders, Space Edition, Teens, and Curious Adults.",
   },
   {
     question: "Are these books useful for homeschooling?",
@@ -87,14 +112,14 @@ const faqs = [
       "Every question and answer is carefully researched and fact-checked for accuracy. The explanations are then written in clear, age-appropriate language so children can understand the facts without losing the wonder behind them.",
   },
   {
-    question: "Who is Elliott Wonder?",
+    question: "What is Elliott Wonder?",
     answer:
-      "Elliott Wonder is the author behind the 100,000 Whys series and a believer in one simple idea: the best learning often begins with a child asking “why?”",
+      "Elliott Wonder is the educational publishing brand behind the Visual Whys Encyclopedia. Our team of writers, researchers, and illustrators creates books that help curious readers explore big questions through clear, colorful visual answers.",
   },
   {
     question: "Where can I buy the books?",
     answer:
-      "You can find the current books on Amazon. Each book card on this page has its own direct purchase link.",
+      "You can find the current books on Amazon. Use the links in the book catalog to find each edition.",
   },
   {
     question: "Are more volumes planned?",
@@ -336,15 +361,15 @@ export default function Home() {
               <div>
                 <RibbonLabel>Meet the books</RibbonLabel>
                 <h2>
-                  Three books.<br />
+                  Six books.<br />
                   <span>Countless discoveries.</span>
                 </h2>
               </div>
 
               <p>
-                Every child starts with questions. This series encourages them
-                to keep asking, keep wondering, and keep discovering because
-                one question can lead to a hundred more.
+                Every child starts with questions. Published under the Elliott Wonder
+                brand, the Visual Whys Encyclopedia series invites curious
+                readers of every age to keep asking, wondering, and discovering.
               </p>
             </div>
 
@@ -358,7 +383,7 @@ export default function Home() {
                 </div>
 
                 <div className="volume-card-copy">
-                  <span className="eyebrow">Volume 1</span>
+                  <span className="eyebrow">Volume 1 · Ages 6–13</span>
                   <h3>100,000 Whys for Kids</h3>
 
                   <p>
@@ -393,7 +418,7 @@ export default function Home() {
                 </div>
 
                 <div className="volume-card-copy">
-                  <span className="eyebrow">Volume 2</span>
+                  <span className="eyebrow">Volume 2 · Ages 6–13</span>
 
                   <h3>
                     More questions.<br />
@@ -432,7 +457,7 @@ export default function Home() {
                 </div>
 
                 <div className="volume-card-copy">
-                  <span className="eyebrow">Volume 3 · First Wonders</span>
+                  <span className="eyebrow">Ages 2–6 · First Wonders</span>
                   <h3>100,000 Whys for Toddlers</h3>
 
                   <p>
@@ -453,6 +478,32 @@ export default function Home() {
                   </div>
                 </div>
               </article>
+
+              {newEditions.map((book) => (
+                <article key={book.id} id={book.id} className="volume-card">
+                  <div className="volume-card-art">
+                    <img src={book.cover} alt={`${book.title} book cover`} loading="lazy" />
+                  </div>
+
+                  <div className="volume-card-copy">
+                    <span className="eyebrow">{book.label}</span>
+                    <h3>{book.title}</h3>
+                    <p>{book.description}</p>
+
+                    <div className="volume-links">
+                      <a
+                        className="button button-sun amazon-button"
+                        href={book.amazonUrl}
+                        target="_blank"
+                        rel="noreferrer"
+                        aria-label={`${book.buttonLabel}: ${book.title}`}
+                      >
+                        {book.buttonLabel} <ArrowRight size={16} />
+                      </a>
+                    </div>
+                  </div>
+                </article>
+              ))}
             </div>
           </div>
         </section>
@@ -530,13 +581,14 @@ export default function Home() {
                     <BookOpen size={19} />
                   </span>
                   <span>
-                    <strong>The collection keeps growing.</strong> Volume 1 →
-                    Volume 2 → More curiosity coming.
+                    <strong>Six illustrated editions.</strong> Explore First Wonders
+                    for toddlers, Kids Volumes 1 and 2, Space Edition, Teens,
+                    and Curious Adults.
                   </span>
                 </div>
               </div>
 
-              <a className="button button-ink" href="#elliott">
+              <a className="button button-ink" href="#books">
                 Explore the Series <ArrowRight size={18} />
               </a>
             </div>
@@ -547,7 +599,7 @@ export default function Home() {
           <div className="container elliott-grid">
             <div className="elliott-copy">
               <div className="eyebrow eyebrow-light">
-                <Sparkles size={14} /> Elliott Wonder
+                <Sparkles size={14} /> The creative world behind the books
               </div>
 
               <h2>
@@ -556,18 +608,17 @@ export default function Home() {
               </h2>
 
               <p>
-                Behind 100,000 Whys for Kids is Elliott Wonder who believes the
-                best learning starts with a question. Elliott Wonder creates
-                books for curious young readers who want to know how, why, and
-                what if. Each book takes the questions children naturally ask
-                and turns them into opportunities to explore, discover, and see
-                the world in a new way. Because learning doesn’t have to end
-                with an answer. Sometimes, the best answer is another question.
+                Elliott Wonder is an illustrated educational publishing brand.
+                Our team of writers, researchers, and visual storytellers starts
+                with the questions curious readers ask. We turn those questions
+                into clear explanations and colorful illustrations, from the
+                Visual Whys Encyclopedia to guides for everyday life. And
+                sometimes the best answer is another question.
               </p>
 
               <a
                 className="text-button text-button-light"
-                href="#book-1"
+                href="#books"
               >
                 Explore the Books <ArrowRight size={17} />
               </a>
@@ -577,14 +628,8 @@ export default function Home() {
               <div className="portrait-halo" />
 
               <div className="portrait-card">
-                <div
-                  className="portrait-scene portrait-scene-photo"
-                  aria-label="Portrait of Elliott Wonder"
-                >
-                  <img
-                    src="/assets/elliott-wonder-portrait-transparent.png"
-                    alt="Elliott Wonder"
-                  />
+                <div className="portrait-scene publishing-brand-art">
+                  <img src={starbookMark} alt="" />
 
                   <div className="portrait-photo-badge">
                     <Sparkles size={14} /> Ask why
@@ -593,7 +638,7 @@ export default function Home() {
 
                 <div className="portrait-caption">
                   <span>ELLIOTT WONDER</span>
-                  <small>Curiosity is the co-author.</small>
+                  <small>Big Questions, Visual Wonders</small>
                 </div>
               </div>
 
@@ -820,7 +865,7 @@ export default function Home() {
         </div>
 
         <div className="container footer-bottom">
-          <span>© 2026 100,000 Whys for Kids</span>
+          <span>© 2026 Crestview Literary Group LLC. All rights reserved. ELLIOTT WONDER™ and VISUAL WHYS ENCYCLOPEDIA™ are trademarks of Crestview Literary Group LLC.</span>
         </div>
       </footer>
     </div>
