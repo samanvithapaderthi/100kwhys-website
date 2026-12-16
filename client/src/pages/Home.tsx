@@ -42,8 +42,7 @@ const newEditions = [
     title: "100,000 Whys: Space Edition",
     description: "Big space questions answered with vivid illustrations of planets, stars, black holes, astronauts, rockets, and the mysteries of the universe.",
     cover: "/assets/whys-space-cover.png",
-    amazonUrl: "https://www.amazon.com/s?i=stripbooks&k=100%2C000+Whys%3A+Space+Edition+Elliott+Wonder",
-    buttonLabel: "Find on Amazon",
+    amazonUrl: "https://www.amazon.com/dp/B0HQ5YTX9B",
   },
   {
     id: "book-teens",
@@ -52,7 +51,6 @@ const newEditions = [
     description: "Visual answers to real questions about your brain, body, friendships, technology, money, science, space, and how the world works.",
     cover: "/assets/whys-teens-cover.png",
     amazonUrl: "https://www.amazon.com/dp/B0HJRBNGD2",
-    buttonLabel: "Buy on Amazon",
   },
   {
     id: "book-curious-adults",
@@ -60,8 +58,7 @@ const newEditions = [
     title: "100,000 Whys for Curious Adults",
     description: "A full-color visual encyclopedia of big questions and clear answers across psychology, science, technology, history, and everyday life.",
     cover: "/assets/whys-curious-adults-cover.png",
-    amazonUrl: "https://www.amazon.com/s?i=stripbooks&k=100%2C000+Whys+for+Curious+Adults+Elliott+Wonder",
-    buttonLabel: "Find on Amazon",
+    amazonUrl: "https://www.amazon.com/dp/B0HMYSNQX1",
   },
 ];
 
@@ -119,7 +116,7 @@ const faqs = [
   {
     question: "Where can I buy the books?",
     answer:
-      "You can find the current books on Amazon. Use the links in the book catalog to find each edition.",
+      "You can find the current books on Amazon. Each book card links directly to its Amazon product page.",
   },
   {
     question: "Are more volumes planned?",
@@ -496,9 +493,9 @@ export default function Home() {
                         href={book.amazonUrl}
                         target="_blank"
                         rel="noreferrer"
-                        aria-label={`${book.buttonLabel}: ${book.title}`}
+                        aria-label={`Buy on Amazon: ${book.title}`}
                       >
-                        {book.buttonLabel} <ArrowRight size={16} />
+                        Buy on Amazon <ArrowRight size={16} />
                       </a>
                     </div>
                   </div>
