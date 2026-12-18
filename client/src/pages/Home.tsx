@@ -19,6 +19,7 @@ import {
 import { toast } from "sonner";
 
 const coverImage = "/assets/ebook-cover-page-clear.png";
+const brandBanner = "/assets/whys-brand-banner.png";
 const heroArtwork = "/assets/whys-hero-stars.png";
 const volume2Cover = "/assets/ebook-cover-volume-2-clear.png";
 const toddlersCover = "/assets/toddler-first-wonders-flat-cover.png";
@@ -239,9 +240,13 @@ export default function Home() {
 
           <div className="container hero-grid">
             <div className="hero-copy">
-              <div className="hero-kicker">
-                <Sparkles size={16} /> 100,000 Whys for Kids
-              </div>
+              <img
+                className="brand-banner hero-brand-banner"
+                src={brandBanner}
+                alt="100,000 Whys for Kids"
+                width={1102}
+                height={372}
+              />
 
               <h1>
                 Big questions.<br />
@@ -625,13 +630,14 @@ export default function Home() {
               <div className="portrait-halo" />
 
               <div className="portrait-card">
-                <div className="portrait-scene publishing-brand-art">
-                  <img src={starbookMark} alt="" />
-
-                  <div className="portrait-photo-badge">
-                    <Sparkles size={14} /> Ask why
-                  </div>
-                </div>
+                <img
+                  className="brand-banner"
+                  src={brandBanner}
+                  alt="100,000 Whys for Kids"
+                  width={1102}
+                  height={372}
+                  loading="lazy"
+                />
 
                 <div className="portrait-caption">
                   <span>ELLIOTT WONDER</span>

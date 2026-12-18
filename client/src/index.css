@@ -72,8 +72,9 @@ button { border: 0; }
 .hero-stars { position: absolute; z-index: -1; inset: 0; opacity: .58; background-image: radial-gradient(circle at 9% 22%, white 0 1px, transparent 1.7px), radial-gradient(circle at 26% 12%, #8dc9ff 0 1px, transparent 1.9px), radial-gradient(circle at 71% 19%, white 0 1.5px, transparent 2px), radial-gradient(circle at 92% 32%, #ffe970 0 1.2px, transparent 2px), radial-gradient(circle at 54% 51%, white 0 1px, transparent 1.7px), radial-gradient(circle at 16% 74%, #81c8ff 0 1px, transparent 1.8px), radial-gradient(circle at 84% 82%, #ffd21a 0 1px, transparent 2px); background-size: 260px 250px, 330px 290px, 380px 315px, 290px 265px, 420px 340px, 360px 290px, 310px 300px; }
 .hero-grid { display: grid; min-height: min(765px, calc(100vh - 75px)); grid-template-columns: minmax(0, .83fr) minmax(390px, 1.17fr); align-items: center; gap: 26px; padding-top: 35px; padding-bottom: 55px; }
 .hero-copy { position: relative; z-index: 2; padding: 20px 0 40px; }
-.hero-kicker, .eyebrow { display: inline-flex; gap: 8px; align-items: center; color: var(--orbit-yellow); font-family: var(--utility); font-size: 12px; font-weight: 700; letter-spacing: .13em; line-height: 1.4; text-transform: uppercase; }
-.hero-kicker { margin-bottom: 22px; }
+.eyebrow { display: inline-flex; gap: 8px; align-items: center; color: var(--orbit-yellow); font-family: var(--utility); font-size: 12px; font-weight: 700; letter-spacing: .13em; line-height: 1.4; text-transform: uppercase; }
+.brand-banner { display: block; width: 100%; height: auto; background: #080d43; }
+.hero-brand-banner { width: min(100%, 440px); margin-bottom: 22px; }
 .hero-copy h1 { max-width: 590px; margin: 0; color: white; font-family: var(--display); font-size: clamp(57px, 7.2vw, 102px); font-weight: 400; letter-spacing: .015em; line-height: .92; text-shadow: 4px 6px 0 rgba(0,0,0,.26), 0 0 40px rgba(33, 123, 255, .2); }
 .title-yellow { color: var(--orbit-yellow); -webkit-text-stroke: 1px rgba(255,255,255,.22); }
 .hero-intro { max-width: 500px; margin: 27px 0 0; color: rgba(230,242,255,.84); font-size: clamp(17px, 1.7vw, 20px); font-weight: 500; line-height: 1.55; }
@@ -184,14 +185,9 @@ button { border: 0; }
 .elliott-copy > p:not(.eyebrow) { max-width: 495px; color: rgba(235,245,255,.79); font-size: 17px; font-weight: 500; line-height: 1.63; }
 .elliott-copy > p:first-of-type { margin-top: 27px; }
 .text-button-light { margin-top: 14px; color: var(--orbit-yellow); }
-.elliott-portrait-wrap { position: relative; min-height: 440px; }
+.elliott-portrait-wrap { position: relative; padding: 24px 6%; }
 .portrait-halo { position: absolute; top: 10%; right: 3%; width: 79%; aspect-ratio: 1; border: 1px dashed rgba(255,210,26,.55); border-radius: 50%; }
-.portrait-card { position: absolute; top: 4%; right: 6%; width: min(84%, 390px); overflow: hidden; border: 5px solid var(--orbit-yellow); background: var(--space-800); box-shadow: 14px 16px 0 rgba(0,0,0,.24); transform: rotate(4deg); }
-.portrait-scene { position: relative; display: block; aspect-ratio: 1 / 1.02; overflow: hidden; background: radial-gradient(circle at 70% 20%, rgba(44,145,255,.82), transparent 18%), radial-gradient(circle at 24% 30%, rgba(255,210,26,.27), transparent 14%), linear-gradient(155deg, #0b328d, #061758 68%, #040c3a); color: var(--orbit-yellow); }
-.publishing-brand-art { display: grid; place-items: center; }
-.publishing-brand-art img { position: relative; width: 62%; height: auto; }
-.portrait-photo-badge { position: absolute; right: 15px; bottom: 15px; z-index: 2; display: inline-flex; align-items: center; gap: 6px; padding: 8px 10px; border: 1px solid var(--orbit-yellow); background: var(--signal-red); color: white; font-family: var(--utility); font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: .08em; transform: rotate(-4deg); }
-.portrait-scene::before { position: absolute; inset: 0; content: ""; opacity: .58; background-image: radial-gradient(circle at 12% 18%, white 0 1px, transparent 1.6px), radial-gradient(circle at 88% 42%, #fff 0 1px, transparent 1.8px), radial-gradient(circle at 54% 13%, #ffe970 0 1.3px, transparent 2px), radial-gradient(circle at 22% 83%, #78c5ff 0 1px, transparent 1.8px); background-size: 110px 100px, 160px 135px, 180px 150px, 140px 130px; }
+.portrait-card { position: relative; width: 100%; overflow: hidden; border: 5px solid var(--orbit-yellow); background: var(--space-800); box-shadow: 14px 16px 0 rgba(0,0,0,.24); transform: rotate(4deg); }
 .scene-orbit { position: absolute; border: 1px dashed rgba(255,210,26,.62); border-radius: 50%; }
 .scene-orbit-large { top: 13%; left: -4%; width: 108%; height: 47%; transform: rotate(-19deg); }
 .scene-orbit-small { right: -6%; bottom: 7%; width: 64%; height: 43%; border-color: rgba(87,202,255,.64); transform: rotate(26deg); }
@@ -331,7 +327,7 @@ button { border: 0; }
   .encyclopedia-art-wrap { width: min(100%, 530px); margin: 0 auto; }
   .encyclopedia-copy { max-width: 590px; }
   .elliott-grid { gap: 55px; }
-  .elliott-portrait-wrap { min-height: 450px; width: min(100%, 470px); margin: 0 auto; }
+  .elliott-portrait-wrap { width: min(100%, 470px); margin: 0 auto; }
   .why-inner { grid-template-columns: 1fr; gap: 33px; }
   .why-content { grid-column: auto; }
   .why-image-wrap { grid-column: auto; grid-row: auto; justify-self: center; margin-top: 15px; }
@@ -349,7 +345,6 @@ button { border: 0; }
   .brand-name { font-size: 14px; }
   .brand-name small { font-size: 9px; }
   .hero-grid { padding-top: 52px; }
-  .hero-kicker { font-size: 10px; }
   .hero-copy h1 { font-size: clamp(51px, 16vw, 72px); }
   .hero-intro { margin-top: 20px; font-size: 16px; }
   .hero-actions { align-items: flex-start; flex-direction: column; }
@@ -372,8 +367,6 @@ button { border: 0; }
   .question-sticker { right: -8px; width: 84px; height: 84px; }
   .question-sticker strong { font-size: 46px; }
   .feature-list > div { font-size: 13px; }
-  .elliott-portrait-wrap { min-height: 365px; }
-  .portrait-card { width: 88%; }
   .portrait-caption span { font-size: 16px; }
   .why-content .why-lead { font-size: 20px; }
   .faq-question { padding: 18px 0; font-size: 14px; }
