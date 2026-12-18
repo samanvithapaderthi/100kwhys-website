@@ -73,8 +73,8 @@ button { border: 0; }
 .hero-grid { display: grid; min-height: min(765px, calc(100vh - 75px)); grid-template-columns: minmax(0, .83fr) minmax(390px, 1.17fr); align-items: center; gap: 26px; padding-top: 35px; padding-bottom: 55px; }
 .hero-copy { position: relative; z-index: 2; padding: 20px 0 40px; }
 .eyebrow { display: inline-flex; gap: 8px; align-items: center; color: var(--orbit-yellow); font-family: var(--utility); font-size: 12px; font-weight: 700; letter-spacing: .13em; line-height: 1.4; text-transform: uppercase; }
-.brand-banner { display: block; width: 100%; height: auto; background: #080d43; }
-.hero-brand-banner { width: min(100%, 440px); margin-bottom: 22px; }
+.brand-emblem { display: block; width: 100%; height: auto; background: #080d43; }
+.hero-brand-emblem { width: min(100%, 170px); margin-bottom: 22px; }
 .hero-copy h1 { max-width: 590px; margin: 0; color: white; font-family: var(--display); font-size: clamp(57px, 7.2vw, 102px); font-weight: 400; letter-spacing: .015em; line-height: .92; text-shadow: 4px 6px 0 rgba(0,0,0,.26), 0 0 40px rgba(33, 123, 255, .2); }
 .title-yellow { color: var(--orbit-yellow); -webkit-text-stroke: 1px rgba(255,255,255,.22); }
 .hero-intro { max-width: 500px; margin: 27px 0 0; color: rgba(230,242,255,.84); font-size: clamp(17px, 1.7vw, 20px); font-weight: 500; line-height: 1.55; }
@@ -187,7 +187,7 @@ button { border: 0; }
 .text-button-light { margin-top: 14px; color: var(--orbit-yellow); }
 .elliott-portrait-wrap { position: relative; padding: 24px 6%; }
 .portrait-halo { position: absolute; top: 10%; right: 3%; width: 79%; aspect-ratio: 1; border: 1px dashed rgba(255,210,26,.55); border-radius: 50%; }
-.portrait-card { position: relative; width: 100%; overflow: hidden; border: 5px solid var(--orbit-yellow); background: var(--space-800); box-shadow: 14px 16px 0 rgba(0,0,0,.24); transform: rotate(4deg); }
+.portrait-card { position: relative; width: min(100%, 410px); margin-inline: auto; overflow: hidden; border: 5px solid var(--orbit-yellow); background: var(--space-800); box-shadow: 14px 16px 0 rgba(0,0,0,.24); transform: rotate(4deg); }
 .scene-orbit { position: absolute; border: 1px dashed rgba(255,210,26,.62); border-radius: 50%; }
 .scene-orbit-large { top: 13%; left: -4%; width: 108%; height: 47%; transform: rotate(-19deg); }
 .scene-orbit-small { right: -6%; bottom: 7%; width: 64%; height: 43%; border-color: rgba(87,202,255,.64); transform: rotate(26deg); }

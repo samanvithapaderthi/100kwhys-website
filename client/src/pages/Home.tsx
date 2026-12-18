@@ -19,7 +19,7 @@ import {
 import { toast } from "sonner";
 
 const coverImage = "/assets/ebook-cover-page-clear.png";
-const brandBanner = "/assets/whys-brand-banner.png";
+const brandEmblem = "/assets/whys-brand-emblem.png";
 const heroArtwork = "/assets/whys-hero-stars.png";
 const volume2Cover = "/assets/ebook-cover-volume-2-clear.png";
 const toddlersCover = "/assets/toddler-first-wonders-flat-cover.png";
@@ -241,11 +241,11 @@ export default function Home() {
           <div className="container hero-grid">
             <div className="hero-copy">
               <img
-                className="brand-banner hero-brand-banner"
-                src={brandBanner}
+                className="brand-emblem hero-brand-emblem"
+                src={brandEmblem}
                 alt="100,000 Whys for Kids"
-                width={1102}
-                height={372}
+                width={400}
+                height={304}
               />
 
               <h1>
@@ -631,11 +631,11 @@ export default function Home() {
 
               <div className="portrait-card">
                 <img
-                  className="brand-banner"
-                  src={brandBanner}
+                  className="brand-emblem"
+                  src={brandEmblem}
                   alt="100,000 Whys for Kids"
-                  width={1102}
-                  height={372}
+                  width={400}
+                  height={304}
                   loading="lazy"
                 />
 
