@@ -22,7 +22,7 @@ const coverImage = "/assets/ebook-cover-page-clear.png";
 const brandEmblem = "/assets/whys-brand-emblem.png";
 const heroArtwork = "/assets/whys-hero-stars.png";
 const volume2Cover = "/assets/ebook-cover-volume-2-clear.png";
-const toddlersCover = "/assets/whys-toddlers-cover.png";
+const toddlersCover = "/assets/whys-toddlers-front.png";
 const samplePages = [
   {
     src: "/assets/sample-pages-volume-2.png",
@@ -630,12 +630,11 @@ export default function Home() {
               <div className="portrait-halo" />
 
               <div className="portrait-card">
-                <div
-                  className="portrait-scene portrait-scene-photo"
-                >
+                <div className="portrait-scene elliott-logo-scene">
                   <img
-                    src="/assets/elliott-wonder-portrait-transparent.png"
-                    alt=""
+                    src="/assets/elliott-starbook-logo.png"
+                    alt="Star and open book logo"
+                    loading="lazy"
                   />
 
                   <div className="portrait-photo-badge">

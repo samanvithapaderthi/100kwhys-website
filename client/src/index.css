@@ -189,9 +189,8 @@ button { border: 0; }
 .portrait-halo { position: absolute; top: 10%; right: 3%; width: 79%; aspect-ratio: 1; border: 1px dashed rgba(255,210,26,.55); border-radius: 50%; }
 .portrait-card { position: absolute; top: 4%; right: 6%; width: min(84%, 390px); overflow: hidden; border: 5px solid var(--orbit-yellow); background: var(--space-800); box-shadow: 14px 16px 0 rgba(0,0,0,.24); transform: rotate(4deg); }
 .portrait-scene { position: relative; display: block; aspect-ratio: 1 / 1.02; overflow: hidden; background: radial-gradient(circle at 70% 20%, rgba(44,145,255,.82), transparent 18%), radial-gradient(circle at 24% 30%, rgba(255,210,26,.27), transparent 14%), linear-gradient(155deg, #0b328d, #061758 68%, #040c3a); color: var(--orbit-yellow); }
-.portrait-scene-photo { background: transparent; }
-.portrait-scene-photo::before { display: none; }
-.portrait-scene-photo img { position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%; object-fit: contain; object-position: center; filter: saturate(1.08) contrast(1.02); }
+.elliott-logo-scene { display: grid; place-items: center; }
+.elliott-logo-scene img { position: relative; display: block; width: 76%; height: auto; }
 .portrait-photo-badge { position: absolute; right: 15px; bottom: 15px; z-index: 2; display: inline-flex; align-items: center; gap: 6px; padding: 8px 10px; border: 1px solid var(--orbit-yellow); background: var(--signal-red); color: white; font-family: var(--utility); font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: .08em; transform: rotate(-4deg); }
 .portrait-scene::before { position: absolute; inset: 0; content: ""; opacity: .58; background-image: radial-gradient(circle at 12% 18%, white 0 1px, transparent 1.6px), radial-gradient(circle at 88% 42%, #fff 0 1px, transparent 1.8px), radial-gradient(circle at 54% 13%, #ffe970 0 1.3px, transparent 2px), radial-gradient(circle at 22% 83%, #78c5ff 0 1px, transparent 1.8px); background-size: 110px 100px, 160px 135px, 180px 150px, 140px 130px; }
 .scene-orbit { position: absolute; border: 1px dashed rgba(255,210,26,.62); border-radius: 50%; }
