@@ -177,15 +177,23 @@ button { border: 0; }
 .feature-list strong { color: var(--ink); }
 .feature-icon { display: grid; width: 39px; height: 39px; place-items: center; border: 2px solid var(--ink); border-radius: 50%; background: rgba(255,255,255,.32); }
 
-.elliott-section { overflow: hidden; background: #080d43; }
+.elliott-section { overflow: hidden; background: var(--space-900); }
 .elliott-grid { display: grid; grid-template-columns: 1.02fr .98fr; align-items: center; gap: 90px; }
 .eyebrow-light { color: var(--orbit-yellow); }
-.elliott-emblem { width: min(100%, 400px); justify-self: center; }
 .elliott-copy h2 { color: white; }
 .elliott-copy h2 span { color: var(--orbit-yellow); }
 .elliott-copy > p:not(.eyebrow) { max-width: 495px; color: rgba(235,245,255,.79); font-size: 17px; font-weight: 500; line-height: 1.63; }
 .elliott-copy > p:first-of-type { margin-top: 27px; }
 .text-button-light { margin-top: 14px; color: var(--orbit-yellow); }
+.elliott-portrait-wrap { position: relative; min-height: 440px; }
+.portrait-halo { position: absolute; top: 10%; right: 3%; width: 79%; aspect-ratio: 1; border: 1px dashed rgba(255,210,26,.55); border-radius: 50%; }
+.portrait-card { position: absolute; top: 4%; right: 6%; width: min(84%, 390px); overflow: hidden; border: 5px solid var(--orbit-yellow); background: var(--space-800); box-shadow: 14px 16px 0 rgba(0,0,0,.24); transform: rotate(4deg); }
+.portrait-scene { position: relative; display: block; aspect-ratio: 1 / 1.02; overflow: hidden; background: radial-gradient(circle at 70% 20%, rgba(44,145,255,.82), transparent 18%), radial-gradient(circle at 24% 30%, rgba(255,210,26,.27), transparent 14%), linear-gradient(155deg, #0b328d, #061758 68%, #040c3a); color: var(--orbit-yellow); }
+.portrait-scene-photo { background: transparent; }
+.portrait-scene-photo::before { display: none; }
+.portrait-scene-photo img { position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%; object-fit: contain; object-position: center; filter: saturate(1.08) contrast(1.02); }
+.portrait-photo-badge { position: absolute; right: 15px; bottom: 15px; z-index: 2; display: inline-flex; align-items: center; gap: 6px; padding: 8px 10px; border: 1px solid var(--orbit-yellow); background: var(--signal-red); color: white; font-family: var(--utility); font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: .08em; transform: rotate(-4deg); }
+.portrait-scene::before { position: absolute; inset: 0; content: ""; opacity: .58; background-image: radial-gradient(circle at 12% 18%, white 0 1px, transparent 1.6px), radial-gradient(circle at 88% 42%, #fff 0 1px, transparent 1.8px), radial-gradient(circle at 54% 13%, #ffe970 0 1.3px, transparent 2px), radial-gradient(circle at 22% 83%, #78c5ff 0 1px, transparent 1.8px); background-size: 110px 100px, 160px 135px, 180px 150px, 140px 130px; }
 .scene-orbit { position: absolute; border: 1px dashed rgba(255,210,26,.62); border-radius: 50%; }
 .scene-orbit-large { top: 13%; left: -4%; width: 108%; height: 47%; transform: rotate(-19deg); }
 .scene-orbit-small { right: -6%; bottom: 7%; width: 64%; height: 43%; border-color: rgba(87,202,255,.64); transform: rotate(26deg); }
@@ -198,6 +206,12 @@ button { border: 0; }
 .scene-clue { position: absolute; display: inline-flex; gap: 5px; align-items: center; padding: 6px 8px; border: 1px solid rgba(255,210,26,.65); background: rgba(5,13,69,.78); color: var(--orbit-yellow); font-family: var(--utility); font-size: 9px; font-weight: 700; text-transform: uppercase; }
 .scene-clue-one { top: 67%; left: 9%; transform: rotate(-7deg); }
 .scene-clue-two { right: 4%; bottom: 6%; color: white; transform: rotate(5deg); }
+.portrait-caption { padding: 15px 18px 17px; border-top: 2px solid var(--orbit-yellow); background: var(--ink); }
+.portrait-caption span { display: block; color: var(--orbit-yellow); font-family: var(--display); font-size: 19px; letter-spacing: .015em; }
+.portrait-caption small { display: block; margin-top: 3px; color: rgba(255,255,255,.7); font-family: var(--utility); font-size: 11px; font-weight: 600; }
+.portrait-star { position: absolute; display: grid; place-items: center; color: var(--orbit-yellow); filter: drop-shadow(3px 4px 0 rgba(0,0,0,.25)); }
+.portrait-star-one { top: 2%; left: 2%; }
+.portrait-star-two { right: 0; bottom: 8%; color: var(--signal-red); }
 
 .why-section { position: relative; overflow: hidden; background: var(--paper); color: var(--ink); }
 .why-inner { display: grid; grid-template-columns: .9fr .8fr .42fr; align-items: center; gap: clamp(35px, 7vw, 100px); }
@@ -318,9 +332,8 @@ button { border: 0; }
   .volume-card-art { height: 500px; }
   .encyclopedia-art-wrap { width: min(100%, 530px); margin: 0 auto; }
   .encyclopedia-copy { max-width: 590px; }
-  .elliott-grid { gap: 32px; }
-  .elliott-copy { text-align: center; }
-  .elliott-copy > p:not(.eyebrow) { margin-inline: auto; }
+  .elliott-grid { gap: 55px; }
+  .elliott-portrait-wrap { min-height: 450px; width: min(100%, 470px); margin: 0 auto; }
   .why-inner { grid-template-columns: 1fr; gap: 33px; }
   .why-content { grid-column: auto; }
   .why-image-wrap { grid-column: auto; grid-row: auto; justify-self: center; margin-top: 15px; }
@@ -369,6 +382,9 @@ button { border: 0; }
   .footer-top { grid-template-columns: 1fr; }
   .footer-top > p { grid-column: auto; grid-row: auto; }
   .footer-links { grid-column: auto; }
+  .elliott-portrait-wrap { min-height: 365px; }
+  .portrait-card { width: 88%; }
+  .portrait-caption span { font-size: 16px; }
   .footer-bottom { align-items: flex-start; flex-direction: column; gap: 7px; justify-content: center; padding: 15px 0; }
 }
 

@@ -22,7 +22,7 @@ const coverImage = "/assets/ebook-cover-page-clear.png";
 const brandEmblem = "/assets/whys-brand-emblem.png";
 const heroArtwork = "/assets/whys-hero-stars.png";
 const volume2Cover = "/assets/ebook-cover-volume-2-clear.png";
-const toddlersCover = "/assets/toddler-first-wonders-flat-cover.png";
+const toddlersCover = "/assets/whys-toddlers-cover.png";
 const samplePages = [
   {
     src: "/assets/sample-pages-volume-2.png",
@@ -626,14 +626,37 @@ export default function Home() {
               </a>
             </div>
 
-            <img
-              className="brand-emblem elliott-emblem"
-              src={brandEmblem}
-              alt="100,000 Whys for Kids star and open book emblem"
-              width={400}
-              height={304}
-              loading="lazy"
-            />
+            <div className="elliott-portrait-wrap">
+              <div className="portrait-halo" />
+
+              <div className="portrait-card">
+                <div
+                  className="portrait-scene portrait-scene-photo"
+                >
+                  <img
+                    src="/assets/elliott-wonder-portrait-transparent.png"
+                    alt=""
+                  />
+
+                  <div className="portrait-photo-badge">
+                    <Sparkles size={14} /> Ask why
+                  </div>
+                </div>
+
+                <div className="portrait-caption">
+                  <span>ELLIOTT WONDER</span>
+                  <small>Big Questions, Visual Wonders</small>
+                </div>
+              </div>
+
+              <div className="portrait-star portrait-star-one">
+                <Star size={29} fill="currentColor" />
+              </div>
+
+              <div className="portrait-star portrait-star-two">
+                <Star size={18} fill="currentColor" />
+              </div>
+            </div>
           </div>
         </section>
 
