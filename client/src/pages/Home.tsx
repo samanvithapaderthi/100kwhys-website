@@ -626,33 +626,14 @@ export default function Home() {
               </a>
             </div>
 
-            <div className="elliott-portrait-wrap">
-              <div className="portrait-halo" />
-
-              <div className="portrait-card">
-                <img
-                  className="brand-emblem"
-                  src={brandEmblem}
-                  alt="100,000 Whys for Kids"
-                  width={400}
-                  height={304}
-                  loading="lazy"
-                />
-
-                <div className="portrait-caption">
-                  <span>ELLIOTT WONDER</span>
-                  <small>Big Questions, Visual Wonders</small>
-                </div>
-              </div>
-
-              <div className="portrait-star portrait-star-one">
-                <Star size={29} fill="currentColor" />
-              </div>
-
-              <div className="portrait-star portrait-star-two">
-                <Star size={18} fill="currentColor" />
-              </div>
-            </div>
+            <img
+              className="brand-emblem elliott-emblem"
+              src={brandEmblem}
+              alt="100,000 Whys for Kids star and open book emblem"
+              width={400}
+              height={304}
+              loading="lazy"
+            />
           </div>
         </section>
 
