@@ -1,6 +1,6 @@
+/* Design direction: cinematic educational adventure poster — the cover’s starfield, yellow/red title energy, and discovery motifs become one cohesive responsive homepage. */
 import Home from "./pages/Home";
-import Sources from "./pages/Sources";
 
 export default function App() {
-  return /^\/sources\/?$/.test(window.location.pathname) ? <Sources /> : <Home />;
+  return <Home />;
 }
