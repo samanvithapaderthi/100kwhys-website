@@ -1,10 +1,9 @@
 /* Design direction: cover-inspired cinematic educational adventure poster. Keep copy clear for adults while preserving the saturated, playful discovery energy of the reference cover. */
-import { useState, type FormEvent } from "react";
+import { useState } from "react";
 import {
   ArrowDown,
   ArrowRight,
   BookOpen,
-  Check,
   ChevronDown,
   CircleHelp,
   Compass,
@@ -16,7 +15,7 @@ import {
   Star,
   X,
 } from "lucide-react";
-import { toast } from "sonner";
+import FreeKit from "./FreeKit";
 
 const coverImage = "/assets/ebook-cover-page-clear.png";
 const brandEmblem = "/assets/whys-brand-emblem.png";
@@ -106,8 +105,7 @@ const faqs = [
   },
   {
     question: "How are the facts researched?",
-    answer:
-      "Every question and answer is carefully researched and fact-checked for accuracy. The explanations are then written in clear, age-appropriate language so children can understand the facts without losing the wonder behind them.",
+    answer: <>We research and cross-check questions, diagrams, and quick facts against sources such as NASA, NOAA, the Smithsonian Institution, NIH, Cleveland Clinic, the Library of Congress, and peer-reviewed journals. See our <a href="/sources">Sources &amp; Fact-Checking page</a> for the method and direct references.</>,
   },
   {
     question: "What is Elliott Wonder?",
@@ -127,7 +125,7 @@ const faqs = [
   {
     question: "How can I receive updates?",
     answer:
-      "Join the Curious Kids Club for occasional book news, curiosity-filled facts, and activities for young explorers. The signup is for parents, guardians, and educators.",
+      "Visit the Free Curiosity Kit section for signup availability. The Curious Kids Club is for adults who want occasional book updates and activities.",
   },
 ];
 
@@ -155,9 +153,6 @@ function RibbonLabel({ children }: { children: string }) {
 
 export default function Home() {
   const [menuOpen, setMenuOpen] = useState(false);
-  const [email, setEmail] = useState("");
-  const [name, setName] = useState("");
-  const [submitted, setSubmitted] = useState(false);
   const [openFaq, setOpenFaq] = useState(0);
   const [samplePage, setSamplePage] = useState(-1);
 
@@ -169,21 +164,6 @@ export default function Home() {
 
   const turnPageBack = () => {
     setSamplePage((current) => Math.max(-1, current - 1));
-  };
-
-  const handleSignup = (event: FormEvent<HTMLFormElement>) => {
-    if (!email.trim() || !email.includes("@")) {
-      event.preventDefault();
-      toast.error("Please enter a valid adult email address.");
-      return;
-    }
-
-    setTimeout(() => {
-      setSubmitted(true);
-      toast.success("You’re on the curiosity list.");
-      setName("");
-      setEmail("");
-    }, 1000);
   };
 
   return (
@@ -212,8 +192,8 @@ export default function Home() {
             <a href="#elliott" onClick={closeMenu}>Elliott Wonder</a>
             <a href="#why" onClick={closeMenu}>Why 100,000?</a>
             <a href="#faq" onClick={closeMenu}>FAQ</a>
-            <a className="nav-club-link" href="#club" onClick={closeMenu}>
-              Join the club <ArrowRight size={14} />
+            <a className="nav-club-link" href="#free-kit" onClick={closeMenu}>
+              Get the Free Kit
             </a>
           </nav>
 
@@ -265,11 +245,8 @@ export default function Home() {
                   Explore the Books <ArrowRight size={18} />
                 </a>
 
-                <a className="text-button" href="#encyclopedia">
-                  <span className="play-dot">
-                    <ArrowDown size={14} />
-                  </span>
-                  Discover the Encyclopedia
+                <a className="button button-kit" href="#free-kit">
+                  Get the Free 35-Page Curiosity Kit
                 </a>
               </div>
 
@@ -705,6 +682,18 @@ export default function Home() {
           </div>
         </section>
 
+        <section className="trust-strip" aria-labelledby="trust-heading">
+          <div className="container">
+            <div className="eyebrow">Sources &amp; Fact-Checking</div>
+            <h2 id="trust-heading">Real curiosity deserves real facts.</h2>
+            <p>We start with trusted sources from space agencies, museums, medical centers, universities, and peer-reviewed journals. Then we turn the research into clear, age-appropriate visual explanations.</p>
+            <ul aria-label="Featured sources">
+              {["NASA", "NOAA", "Smithsonian Institution", "U.S. Geological Survey", "NIH", "Cleveland Clinic", "CDC", "Library of Congress", "American Chemical Society", "Exploratorium", "Encyclopaedia Britannica"].map(source => <li key={source}>{source}</li>)}
+            </ul>
+            <a className="inline-link" href="/sources">See how we verify our facts and browse the source directory</a>
+          </div>
+        </section>
+
         <section id="faq" className="faq-section section-pad">
           <div className="container faq-grid">
             <div className="faq-intro">
@@ -720,8 +709,8 @@ export default function Home() {
                 Elliott Wonder, and the Curious Kids Club.
               </p>
 
-              <a className="inline-link" href="#club">
-                Join the Curious Kids Club <ArrowRight size={16} />
+              <a className="inline-link" href="#free-kit">
+                Explore the Free Curiosity Kit
               </a>
             </div>
 
@@ -754,100 +743,7 @@ export default function Home() {
           </div>
         </section>
 
-        <section id="club" className="club-section section-pad">
-          <div className="container club-card">
-            <div className="club-stars" aria-hidden="true">
-              <Star size={23} fill="currentColor" />
-              <Sparkles size={24} />
-              <Star size={14} fill="currentColor" />
-            </div>
-
-            <div className="club-copy">
-              <RibbonLabel>Curious Kids Club</RibbonLabel>
-
-              <h2>
-                Join the Curious<br />
-                <span>Kids Club.</span>
-              </h2>
-
-              <p>
-                Curiosity doesn't have to end when the book closes. Sign up for
-                occasional updates for parents, guardians, educators, and other
-                adult readers who want to keep curiosity going.
-              </p>
-            </div>
-
-            {submitted ? (
-              <div className="success-panel">
-                <span className="success-icon">
-                  <Check size={23} />
-                </span>
-
-                <div>
-                  <strong>You're in the Curious Kids Club.</strong>
-                  <p>
-                    Keep wondering. We'll send occasional questions, facts, and
-                    updates.
-                  </p>
-                </div>
-              </div>
-            ) : (
-              <>
-                <iframe
-                  name="google-form-target"
-                  style={{ display: "none" }}
-                  title="Google Form submission"
-                />
-
-                <form
-                  className="club-form"
-                  action="https://docs.google.com/forms/d/e/1FAIpQLScuttWS6J9HqT1JWPfEsh_4jtRU5YpJiW-En4ej9EGnRVmm4Q/formResponse"
-                  method="POST"
-                  target="google-form-target"
-                  onSubmit={handleSignup}
-                >
-                  <label htmlFor="first-name">
-                    First name <span>(optional)</span>
-                  </label>
-
-                  <input
-                    id="first-name"
-                    name="entry.69055609"
-                    type="text"
-                    value={name}
-                    onChange={(event) => setName(event.target.value)}
-                    placeholder="Alex"
-                  />
-
-                  <label htmlFor="email">Your email address</label>
-
-                  <input
-                    id="email"
-                    name="entry.295615469"
-                    type="email"
-                    required
-                    value={email}
-                    onChange={(event) => setEmail(event.target.value)}
-                    placeholder="you@example.com"
-                  />
-
-                  <button
-                    className="button button-sun"
-                    type="submit"
-                  >
-                    Join the Club <ArrowRight size={18} />
-                  </button>
-
-                  <small>
-                    No need to provide information belonging to children. This
-                    newsletter is intended for parents, guardians, educators,
-                    and adult readers.
-                  </small>
-                </form>
-              </>
-            )}
-          </div>
-        </section>
+        <FreeKit />
       </main>
 
       <footer className="site-footer">
@@ -867,6 +763,7 @@ export default function Home() {
             <a href="#encyclopedia">Visual Whys</a>
             <a href="#elliott">Elliott Wonder</a>
             <a href="#faq">FAQ</a>
+            <a href="/sources">Sources</a>
           </div>
         </div>
 
